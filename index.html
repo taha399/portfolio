@@ -14,6 +14,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg);overflow-x:clip}
 body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:transparent;color:var(--ink);font:clamp(16px,0.4vw + 15px,18px)/1.6 "Source Sans 3",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+body{top:0!important}
+html body iframe.VIpgJd-ZVi9od-ORHb-OEVmcd.skiptranslate{display:none!important}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .wrap{width:100%;max-width:920px;margin-inline:auto;padding-inline:24px}
 header{position:sticky;top:0;width:100%;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
@@ -23,6 +25,23 @@ nav{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center}
 a{color:var(--accent)}
 nav a{color:var(--soft);text-decoration:none;padding:4px 2px}
 nav a:hover{color:var(--accent)}
+.language-switcher{position:relative;flex:none}
+.language-trigger{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--alt) 65%,transparent);color:var(--ink);font:600 .9rem/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.language-trigger:hover,.language-trigger[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 8px 24px -16px var(--accent);background:var(--bg)}
+.language-trigger svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.language-trigger .language-chevron{width:13px;height:13px;transition:rotate .2s}
+.language-trigger[aria-expanded="true"] .language-chevron{rotate:180deg}
+.language-menu{position:absolute;top:calc(100% + 10px);right:0;z-index:5;width:min(340px,calc(100vw - 32px));max-height:min(480px,70svh);overflow:hidden;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 55px -22px #0009}
+.language-menu[hidden]{display:none}
+.language-search-wrap{display:block;padding:12px;border-bottom:1px solid var(--line);color:var(--soft);font-size:.84rem;font-weight:600}
+.language-search{width:100%;min-height:42px;margin-top:6px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--alt);color:var(--ink);font:inherit}
+.language-search:focus-visible,.language-trigger:focus-visible,.language-option:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.language-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:calc(min(480px,70svh) - 116px);overflow:auto;padding:8px}
+.language-option{min-width:0;padding:8px 10px;overflow:hidden;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--soft);font:inherit;text-align:left;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.language-option:hover,.language-option[aria-selected="true"]{border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.language-status{margin:0;padding:8px 12px;border-top:1px solid var(--line);font-size:.78rem}
+.google-translate-source{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+iframe[title="Language Translate Widget"]{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;visibility:hidden!important}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .hero{padding-top:80px;padding-bottom:80px;text-align:left}
 h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.12;margin:0 0 10px}
@@ -95,7 +114,7 @@ nav a,.btn{display:inline-flex;align-items:center;transition:transform .15s,colo
 </style>
 </head>
 <body>
-<header><div class="wrap"><strong>My Portfolio<3 </strong><nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="wrap"><strong>My Portfolio<3 </strong><nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><div class="language-switcher notranslate"><button class="language-trigger" id="language-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="language-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span>Language</span><strong id="current-language">English</strong><svg class="language-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="language-menu" id="language-menu" role="dialog" aria-label="Choose a language" hidden><label class="language-search-wrap" for="language-search">Find a language<input class="language-search" id="language-search" type="search" placeholder="Search languages" autocomplete="off"></label><div class="language-options" id="language-options" role="listbox" aria-label="Available languages"></div><p class="language-status" id="language-status" aria-live="polite">Choose a language to translate this page.</p></div></div><div class="google-translate-source" id="google_translate_widget" aria-hidden="true"></div></div></header>
 <main>
 <div class="welcome" aria-labelledby="welcome-title">
 <div class="welcome-content">
@@ -190,5 +209,111 @@ document.querySelectorAll('.hero-reveal,.row').forEach(el=>{
 });
 }
 </script>
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'en',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_widget');
+  const googlePicker=document.querySelector('#google_translate_widget .goog-te-gadget-simple a');
+  if(!googlePicker){
+    document.getElementById('language-status').textContent='The language list could not be loaded. Please try again later.';
+    return;
+  }
+  const trigger=document.getElementById('language-trigger');
+  const picker=trigger.closest('.language-switcher');
+  const menu=document.getElementById('language-menu');
+  const search=document.getElementById('language-search');
+  const options=document.getElementById('language-options');
+  const current=document.getElementById('current-language');
+  const status=document.getElementById('language-status');
+  const languageLinks=new Map();
+
+  function closeMenu(){
+    menu.hidden=true;
+    trigger.setAttribute('aria-expanded','false');
+  }
+  function chooseLanguage(name){
+    if(name==='English (original)'){
+      document.cookie='googtrans=;max-age=0;path=/';
+      if(location.hostname)document.cookie='googtrans=;max-age=0;path=/;domain='+location.hostname;
+      location.reload();
+      return;
+    }
+    const languageLink=languageLinks.get(name);
+    if(!languageLink){
+      status.textContent='That language is currently unavailable. Please try another.';
+      return;
+    }
+    languageLink.click();
+    current.textContent=name;
+    status.textContent='Translation requested: '+name+'.';
+    options.querySelectorAll('.language-option').forEach(button=>{
+      button.setAttribute('aria-selected',String(button.dataset.language===name));
+    });
+    closeMenu();
+    trigger.focus();
+  }
+  function addLanguage(name,value){
+    const button=document.createElement('button');
+    button.className='language-option';
+    button.type='button';
+    button.setAttribute('role','option');
+    button.setAttribute('aria-selected',String(name==='English (original)'));
+    button.textContent=name;
+    button.dataset.language=name;
+    if(value)languageLinks.set(name,value);
+    button.addEventListener('click',()=>chooseLanguage(name));
+    options.append(button);
+  }
+
+  addLanguage('English (original)',null);
+  status.textContent='Loading available languages...';
+  googlePicker.click();
+  function loadLanguages(attempt){
+    const languageFrame=document.querySelector('iframe[title="Language Translate Widget"]');
+    let languages=[];
+    try{
+      languages=Array.from(languageFrame.contentDocument.querySelectorAll('a'))
+        .map(link=>({name:(link.querySelector('.text')?.textContent||link.textContent).replace(/^›/,'').trim(),link}))
+        .filter(item=>item.name&&item.name!=='Select Language');
+    }catch(error){
+      status.textContent='Could not read the available language list. Please try again later.';
+      return;
+    }
+    if(!languages.length){
+      if(attempt<30){setTimeout(()=>loadLanguages(attempt+1),100);return;}
+      status.textContent='The language list could not be loaded. Please try again later.';
+      return;
+    }
+    languages.sort((a,b)=>a.name.localeCompare(b.name));
+    languages.forEach(item=>addLanguage(item.name,item.link));
+    status.textContent=languages.length+' languages available, including Spanish.';
+  }
+  setTimeout(()=>loadLanguages(0),100);
+
+  trigger.addEventListener('click',()=>{
+    const opening=menu.hidden;
+    menu.hidden=!opening;
+    trigger.setAttribute('aria-expanded',String(opening));
+    if(opening){search.value='';options.querySelectorAll('.language-option').forEach(button=>button.hidden=false);search.focus();}
+  });
+  search.addEventListener('input',()=>{
+    const query=search.value.trim().toLocaleLowerCase();
+    options.querySelectorAll('.language-option').forEach(button=>{
+      button.hidden=!button.textContent.toLocaleLowerCase().includes(query);
+    });
+  });
+  menu.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){closeMenu();trigger.focus();}
+  });
+  document.addEventListener('click',event=>{
+    if(!picker.contains(event.target))closeMenu();
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('google-translate-script').addEventListener('error',()=>{
+    document.getElementById('language-status').textContent='Translation could not load. Check your internet connection.';
+  });
+});
+</script>
+<script id="google-translate-script" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 </body>
 </html>
